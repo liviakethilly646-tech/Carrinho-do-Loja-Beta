@@ -1,0 +1,40 @@
+<style>
+        h1{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            margin-top: 10px;
+        }
+        body{
+            background-color: pink;
+            left: 10px;
+        }
+
+</style>
+
+
+
+<a href="/roupas">🏠</a>
+<h1>Meu Carrinho</h1>
+
+{{#each produtos}}
+
+<div style="border:1px solid #cf1b6f; padding:15px; margin:15px; width:150px;">
+
+    <img src="{{imagem}}" width="150">
+
+    <h3>{{peca}}</h3>
+
+    <p>Valor: R$ {{valor}}</p>
+
+    <p>Quantidade: {{quantidade}}</p>
+
+    <form action="/carrinho/{{id}}?_method=DELETE" method="POST">
+        <button type="submit">🗑️</button>
+    </form>
+
+</div>
+
+{{/each}}
+
+<hr>
+<h2>Subtotal: R$ {{subtotal}}</h2>
+
